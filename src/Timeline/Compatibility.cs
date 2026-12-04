@@ -197,6 +197,8 @@ namespace GinTimelineHack
             Check(problems, delegate { RequireMethod(nativeType, "AddInterpolable", typeof(Interpolable), false, typeof(InterpolableModel)); });
             Check(problems, delegate { RequireMethod(nativeType, "AddKeyframe", typeof(void), false, typeof(Interpolable), typeof(float)); });
             Check(problems, delegate { RequireMethod(nativeType, "RemoveInterpolable", typeof(void), false, typeof(Interpolable)); });
+            Check(problems, delegate { RequireMethod(nativeType, "SeekPlaybackTime", typeof(void), false, typeof(float)); });
+            Check(problems, delegate { RequireField(nativeType, "_interpolables", typeof(Dictionary<int, Interpolable>), false); });
             Check(problems, delegate { RequireMethod(nativeType, "SelectKeyframes", typeof(void), false, typeof(IEnumerable<Key>)); });
             Check(problems, delegate { RequireMethod(nativeType, "SelectInterpolable", typeof(void), false, typeof(Interpolable[])); });
             Check(problems, delegate { RequireMethod(nativeType, "GetSelectedKeyframes", typeof(IEnumerable<Key>), true); });
@@ -216,6 +218,7 @@ namespace GinTimelineHack
             RequireField(group, "name", typeof(string), false);
             RequireField(group, "expanded", typeof(bool), false);
             Type groupNode = typeof(GroupNode<>).MakeGenericType(group);
+            RequireField(groupNode, "obj", group, false);
             Type treeType = typeof(Tree<,>).MakeGenericType(typeof(Interpolable), group);
             RequireField(nativeType, "_interpolablesTree", treeType, false);
             RequireMethod(treeType, "MoveUp", typeof(void), false, typeof(IEnumerable<INode>));

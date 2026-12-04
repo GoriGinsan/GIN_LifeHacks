@@ -7,8 +7,8 @@ Checks a new HSPlugins release against GIN LifeHacks before anyone installs it.
 1. UpstreamDiff: for Timeline, KKPE and NodesConstraints, what the release removed or changed compared
    with the DLLs installed in -GamePath (members, and methods whose IL changed). Removed members are the
    ones that can switch a helper off; changed methods matter when a helper patches them.
-2. ContractCheck: the Timeline and Advanced helpers' own start-up checks (CheckNativeContract,
-   KkpeContract.Check), run outside the game against the new DLLs. PASS means the helper switches on.
+2. ContractCheck: the Timeline helper's own start-up check (CheckNativeContract), run outside the
+   game against the new Timeline.dll. PASS means the helper switches on.
 
 Build the plugins first (src/build.ps1). Nothing is installed or changed in the game folder.
 #>
@@ -77,14 +77,10 @@ foreach ($name in 'Timeline', 'KKPE', 'NodesConstraints') {
 }
 
 $timeline = Join-Path $src 'Timeline\bin\public\GIN Timeline life hack.dll'
-$advanced = Join-Path $src 'Advanced\bin\GIN Advance mode life hack.dll'
-foreach ($dll in $timeline, $advanced) {
-    if (!(Test-Path -LiteralPath $dll)) { throw "Build first: $dll" }
-}
+if (!(Test-Path -LiteralPath $timeline)) { throw "Build first: $timeline" }
+if (!$new['Timeline']) { throw 'This release has no Timeline.dll to check' }
 
-$t = if ($new['Timeline']) { $new['Timeline'] } else { '-' }
-$k = if ($new['KKPE']) { $new['KKPE'] } else { '-' }
-& (Join-Path $work 'ContractCheck.exe') $GamePath $timeline $advanced $t $k
+& (Join-Path $work 'ContractCheck.exe') $GamePath $timeline $new['Timeline']
 if ($LASTEXITCODE -ne 0) {
-    throw 'A helper would stay off with this release (see FAIL above)'
+    throw 'The Timeline helper would stay off with this release (see FAIL above)'
 }

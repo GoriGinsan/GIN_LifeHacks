@@ -1,8 +1,8 @@
 # GIN LifeHacks
 
-**[Download GIN LifeHacks v1.2.1 (installation ZIP)](https://github.com/GoriGinsan/GIN_LifeHacks/releases/download/v1.2.1/GIN_LifeHacks_v1.2.1.zip)**
+**[Download GIN LifeHacks v1.2.2 (installation ZIP)](https://github.com/GoriGinsan/GIN_LifeHacks/releases/download/v1.2.2/GIN_LifeHacks_v1.2.2.zip)**
 
-Animation workflow helpers for **Koikatsu CharaStudio**. Three independent BepInEx 5 plugins improve Timeline and KKPE Advanced mode and add a small posing and expression window (GIN Pad, the `IK QOL` button), while using the existing editing and scene data of Timeline, KKPE and Studio.
+Animation workflow helpers for **Koikatsu CharaStudio**. Two independent BepInEx 5 plugins improve Timeline and add a small posing and expression window (GIN Pad, the `IK QOL` button), while using the existing editing and scene data of Timeline, KKPE and Studio. The third one, GIN Advance mode life hack, is [no longer supported](#advance-mode-life-hack-no-longer-supported).
 
 ## IMPORTANT — Install the LATEST Koikatsu Timeline AND ShalltyUtils first
 
@@ -15,13 +15,21 @@ Animation workflow helpers for **Koikatsu CharaStudio**. Three independent BepIn
 
 Checked on **2026-12-04**: the official latest pages identify **HSPlugins r2.26 / Timeline 1.6.0 / KKPE 2.22.0** and **ShalltyUtils 1.3.2**. Since HSPlugins r2.25 (Timeline 1.5.6) the publisher requires the updated ShalltyUtils fork: [upstream compatibility notice](https://github.com/IllusionMods/HSPlugins/releases/tag/r2.25). Download and replace both separately; remove duplicate old copies.
 
-**GIN Advance mode life hack and GIN Pad life hack also need KKPE**, available from the same [official HSPlugins Releases](https://github.com/IllusionMods/HSPlugins/releases/latest). F1 configuration requires your existing BepInEx Configuration Manager.
+**GIN Pad life hack also needs KKPE**, available from the same [official HSPlugins Releases](https://github.com/IllusionMods/HSPlugins/releases/latest). F1 configuration requires your existing BepInEx Configuration Manager.
 
-**Tested in the game:** v1.2.1 with HSPlugins r2.26 (Timeline 1.6.0 + KKPE 2.22.0 + NodesConstraints 1.7.0) and with r2.25 (Timeline 1.5.6 + KKPE 2.21.5), both with ShalltyUtils 1.3.2. Earlier releases were tested with Timeline 1.4.2 / 1.5.6 and KKPE 2.18.1 / 2.21.5. This is a Koikatsu build, not a Koikatsu Sunshine build.
+**Tested in the game:** v1.2.2 and v1.2.1 with HSPlugins r2.26 (Timeline 1.6.0 + KKPE 2.22.0 + NodesConstraints 1.7.0), v1.2.1 also with r2.25 (Timeline 1.5.6 + KKPE 2.21.5), all with ShalltyUtils 1.3.2. Earlier releases were tested with Timeline 1.4.2 / 1.5.6 and KKPE 2.18.1 / 2.21.5. This is a Koikatsu build, not a Koikatsu Sunshine build.
 
-**Newer HSPlugins releases:** from v1.2.1 the helpers do not refuse a Timeline or KKPE version they have not seen. At start they check every Timeline / KKPE member they use. When all are there they switch on, and an untested version is named in the BepInEx log. When something they rely on was changed they stay off, leave Timeline and KKPE exactly as they are and name every difference in one log line; please report that line in [Issues](https://github.com/GoriGinsan/GIN_LifeHacks/issues). Timeline older than 1.4.2 and KKPE older than 2.18.1 are not supported.
+**Newer HSPlugins releases:** from v1.2.1 the Timeline helper does not refuse a Timeline version it has not seen. At start it checks every Timeline member it uses. When all are there it switches on, and an untested version is named in the BepInEx log. When something it relies on was changed it stays off, leaves Timeline exactly as it is and names every difference in one log line; please report that line in [Issues](https://github.com/GoriGinsan/GIN_LifeHacks/issues). Timeline older than 1.4.2 is not supported. GIN Pad has no version check of its own.
 
 Timeline helper 1.1.1 is 1.1.0 without Char Setup, which crashed the game on some installations. It was compiled from the same source with Char Setup left out and was not run again in the game.
+
+## New in v1.2.2
+
+**Timeline helper 1.2.2** and **GIN Pad life hack 1.1.1**. See [CHANGELOG](CHANGELOG.md).
+
+- **GIN Advance mode life hack is no longer supported** and no longer in the release ZIPs. GIN Pad does its work in its own way (Blend Shapes with favourites on the Face tab, expressions on the Map, bones on the Body figure). Its last version stays available, see [below](#advance-mode-life-hack-no-longer-supported).
+- **Timeline helper:** three more Timeline members it already used are part of its start-up check (the list of rows, the contents of a folder, moving the playhead), so a Timeline without them keeps the helper off with a named reason instead of failing later.
+- **GIN Pad, Rotate mode:** `Body` is no longer said to turn. Studio makes the body's IK target (the hips) without rotation, so its button is dimmed in `Rotate` like the knees' and elbows', and the status line names only hands, feet and `Root`. Nothing else in the Pad changed.
 
 ## New in v1.2.1
 
@@ -36,7 +44,7 @@ Timeline helper 1.1.1 is 1.1.0 without Char Setup, which crashed the game on som
 **GIN Pad life hack 1.1.0** and **Timeline helper 1.2.0** (Advanced helper 1.1.0 unchanged). They were built and released **without being run in the game**; please report problems. See [CHANGELOG](CHANGELOG.md).
 
 - **Add missing rows** (Timeline, bottom of the Auto Key menu): with Auto Key on, an edit of something that has no row yet adds the row and keys it: guide objects (Timeline's own `Selected GuideObject` rows), KKPE bones and Blend Shapes, Material Editor properties and every other row type Timeline offers for the selected objects. Camera and animation rows are never added. Auto Key itself checks less often and stays light.
-- **Move / Rotate** (Pad, Body tab): the wheel on the figure switches what a drag on a grey button and on `Root` does (wheel up Move, wheel down Rotate). In Rotate, hands, feet and `Body` turn as seen from the camera.
+- **Move / Rotate** (Pad, Body tab): the wheel on the figure switches what a drag on a grey button and on `Root` does (wheel up Move, wheel down Rotate). In Rotate, hands and feet turn as seen from the camera (`Body` does not: Studio does not let the hips' target turn).
 - **Ctrl + drag scales** (Pad, Body tab): on the bust and buttock buttons, left / right X, up / down Y, Ctrl + right drag Z. A middle click puts rotation and scale back.
 
 - **Delay Key** (Pad, Body tab): every body part has its own key delay in seconds, without frame steps. With `Delay Key` on, Auto Key of the Pad's edits, `Key now` and a middle click write each part's key that long after the playhead, so a pose change starts at the hips and runs out through the body (left and right may differ, for example L.Shoulder 0.052 s after R.Shoulder). A key already at the delayed time is updated. Set the delays on the delay bar beside the figure or, with `Edit`, by dragging the figure's buttons up and down; a dragged part takes along the parts further from the origin (Ctrl + click sets the origin, Alt moves one part only). Only keys written from the Pad are delayed. Needs Timeline helper 1.2.0.
@@ -48,10 +56,9 @@ Timeline helper 1.1.1 is 1.1.0 without Char Setup, which crashed the game on som
 
 Get the ZIP files from **[GIN LifeHacks Releases](https://github.com/GoriGinsan/GIN_LifeHacks/releases/latest)**:
 
-- `GIN_LifeHacks_v1.2.1.zip`: all three plugins.
-- `GIN_Timeline_LifeHack_v1.2.1.zip`: Timeline helper only.
-- `GIN_Advance_Mode_LifeHack_v1.1.1.zip`: Advanced mode helper only.
-- `GIN_Pad_LifeHack_v1.1.0.zip`: GIN Pad (`IK QOL`) only (unchanged; its keys need the Timeline helper).
+- `GIN_LifeHacks_v1.2.2.zip`: both plugins.
+- `GIN_Timeline_LifeHack_v1.2.2.zip`: Timeline helper only.
+- `GIN_Pad_LifeHack_v1.1.1.zip`: GIN Pad (`IK QOL`) only (its keys need the Timeline helper).
 
 Close Studio, extract your chosen ZIP, and copy its **BepInEx** folder into the game folder containing `CharaStudio.exe`. Allow merging of folders and replacement of these GIN files. Each ZIP contains only the runtime DLLs it installs:
 
@@ -59,7 +66,6 @@ Close Studio, extract your chosen ZIP, and copy its **BepInEx** folder into the 
 BepInEx/
   plugins/
     GIN Timeline life hack.dll
-    GIN Advance mode life hack.dll
     GIN Pad life hack.dll
 ```
 
@@ -108,39 +114,22 @@ Timeline helper 1.1.0, Advanced mode helper 1.1.0 and the new GIN Pad life hack 
   - **Map:** one graph for the whole face, slightly less tall than before (381 x 400). Left drag moves horizontally through 28 mouth poses and vertically through 20 eye poses, blending neighbours in between (Ctrl snaps to a pose); right drag on the same graph moves the gaze, the wheel changes pupil size. Shift + drag (either button) moves only horizontally or only vertically, whichever way the mouse went further. Below the map, two rows of two bars: `Brows` (11 eyebrow poses) | `Spread`, `L / R height` | `Size`, with `Center` and `Limit`. The gaze follows the camera: dragging right moves the pupils right on screen, also on an upside-down face. The poses are the author's own: `src/tools/learn_expression_map.py` learned them from 549 keyed face poses of two finished scenes; every pose is one that was really keyed and no two eye or mouth poses are near-duplicates.
   - **Making your own map:** every pose has a small triangle - above the map for the mouth columns, to its left for the eye rows, above the `Brows` bar for the eyebrow poses. Click a triangle to go straight to that pose. Right click it to open the pose editor: the character shows that pose and its Blend Shapes open as bars to the right of the map, with the same pins and `Fav` / `Used` / `All` choice as the Face tab (shapes the pose consists of are always listed). Whatever the bars change is the pose. While a pose is open, a right click on another triangle of the same part stores the face the character has now as that pose and opens it. While a pose is open its direction of the map is locked, so dragging on the map tries it with every pose of the other direction. `←` `→` (`↑` `↓`) move the pose, `+` adds a copy after it, `-` deletes it, `Undo` returns it to how it was when opened, `Defaults` restores the learned map and keeps yours as `expression-map.bak.txt`. Everything is saved to `UserData/GIN/Pad/expression-map.txt` by itself when the mouse is released.
   - **Tabs:** `Map`, `Face`, `Body` and `Shapes` are toggles; every open tab is shown beside the others (for example Map and Body together), and the open tabs are remembered (`OpenTabs`; item tabs `OpenItemTabs`). Every Blend Shape bar has the Face tab's length.
-  - **Body:** a figure of buttons like KKPE's small window, plus what that window lacks. Small green buttons: `R.Sho` / `L.Sho` (rotation of `cf_d_shoulder_R` / `_L`), `kokan` between the knees (rotation of `cf_d_kokan`), and the less used waist, bust 3, buttocks and toes. Grey buttons are Studio IK targets (shoulders, elbows, hands, body, thighs, knees, feet) and are also selected in Studio; green buttons are bones edited through KKPE: head, neck, `cf_j_waist02`, toes (rotation), `cf_d_bust01` / `cf_d_bust03` (move, rotation, scale) and `cf_d_siri01` (rotation, scale). A bone that Studio FK controls is rotated on its FK node. Click selects one part, Ctrl + click adds or removes parts; a selection holds either IK targets or bones, and every selected part receives the same movement or turn as seen on screen (nothing is mirrored). Drag on a button to edit without the bars: a green button turns the bone freely as seen from the camera (right drag rolls it, middle click puts its rotation and scale back to the defaults; on the buttons that scale, `Bust1`, `Bust3` and the buttocks, Ctrl + drag scales the bone instead: left / right X, up / down Y, Ctrl + right drag Z; a Ctrl + click without a drag still adds or removes the part), a grey button moves the IK target on the floor plane (right drag moves it up and down). **Move / Rotate:** the wheel on the figure switches what a drag on a grey button and on `Root` does, wheel up `Move`, wheel down `Rotate` (turning it further changes nothing); the `Move` / `Rotate` buttons beside `Key now` show and switch it too. In `Rotate` the grey buttons that turn (hands, feet, `Body`) are amber and a drag turns them as seen from the camera like a green button (right drag rolls); the others are dimmed. Green buttons always turn their bone; `Rotate` is off after every Studio start. Dragged on the figure, `Neck` only bends on its own X and Z (it never twists) and `R.Sho` / `L.Sho` only swing on Y; the bars below keep all three axes. The figure is 10 % narrower than the other tabs' share. The tall bars at the bottom show the last selected part, coloured X red, Y green, Z blue, with its real name (`cf_t_hips(work)` for `Body`). The small plain-grey trapezoid `Root` between the toes moves the whole character instead (drag on the floor plane, right drag up and down, middle click keys its position; in `Rotate` a drag turns it around the vertical and a right drag tilts it). Above them are KKPE's own limb copy and `Swap pose` functions and `Reset bone`. Every press on the Body tab (a drag, a bar, a reset, a limb copy, `Swap pose`) is one step of Studio's Undo: Ctrl + Z takes it back, Shift + Z does it again. That covers what KKPE itself cannot undo, its bone overrides. The `Shapes` tab holds the Blend Shapes of `o_body_a`, never taller than the figure (two columns and a scroll bar when needed).
+  - **Body:** a figure of buttons like KKPE's small window, plus what that window lacks. Small green buttons: `R.Sho` / `L.Sho` (rotation of `cf_d_shoulder_R` / `_L`), `kokan` between the knees (rotation of `cf_d_kokan`), and the less used waist, bust 3, buttocks and toes. Grey buttons are Studio IK targets (shoulders, elbows, hands, body, thighs, knees, feet) and are also selected in Studio; green buttons are bones edited through KKPE: head, neck, `cf_j_waist02`, toes (rotation), `cf_d_bust01` / `cf_d_bust03` (move, rotation, scale) and `cf_d_siri01` (rotation, scale). A bone that Studio FK controls is rotated on its FK node. Click selects one part, Ctrl + click adds or removes parts; a selection holds either IK targets or bones, and every selected part receives the same movement or turn as seen on screen (nothing is mirrored). Drag on a button to edit without the bars: a green button turns the bone freely as seen from the camera (right drag rolls it, middle click puts its rotation and scale back to the defaults; on the buttons that scale, `Bust1`, `Bust3` and the buttocks, Ctrl + drag scales the bone instead: left / right X, up / down Y, Ctrl + right drag Z; a Ctrl + click without a drag still adds or removes the part), a grey button moves the IK target on the floor plane (right drag moves it up and down). **Move / Rotate:** the wheel on the figure switches what a drag on a grey button and on `Root` does, wheel up `Move`, wheel down `Rotate` (turning it further changes nothing); the `Move` / `Rotate` buttons beside `Key now` show and switch it too. In `Rotate` the grey buttons that turn (hands and feet; Studio does not let `Body`, the hips' target, turn) are amber and a drag turns them as seen from the camera like a green button (right drag rolls); the others are dimmed. Green buttons always turn their bone; `Rotate` is off after every Studio start. Dragged on the figure, `Neck` only bends on its own X and Z (it never twists) and `R.Sho` / `L.Sho` only swing on Y; the bars below keep all three axes. The figure is 10 % narrower than the other tabs' share. The tall bars at the bottom show the last selected part, coloured X red, Y green, Z blue, with its real name (`cf_t_hips(work)` for `Body`). The small plain-grey trapezoid `Root` between the toes moves the whole character instead (drag on the floor plane, right drag up and down, middle click keys its position; in `Rotate` a drag turns it around the vertical and a right drag tilts it). Above them are KKPE's own limb copy and `Swap pose` functions and `Reset bone`. Every press on the Body tab (a drag, a bar, a reset, a limb copy, `Swap pose`) is one step of Studio's Undo: Ctrl + Z takes it back, Shift + Z does it again. That covers what KKPE itself cannot undo, its bone overrides. The `Shapes` tab holds the Blend Shapes of `o_body_a`, never taller than the figure (two columns and a scroll bar when needed).
   - **Move** (items): Move Controller's controls inside the Pad. The square: left drag moves the selection on the floor plane as seen from the camera, right drag moves it up and down (at `Sens` 1 it keeps up with the mouse on screen). `View X / Y / Z` (grey) turn around the camera's right axis, the world's up axis and the viewing direction; a right drag on `View Y` turns the whole selection around the first object. `X / Y / Z` (red, green, blue) turn each object around its own axes, or the selected FK node(s). A click without dragging turns 90 degrees (right click: back). `To camera` moves to the camera's target (right click keeps the selection's arrangement), `Anim` (drag) scrubs the animation of animated items and characters, `Reset FK` zeroes the FK node(s). With an FK node selected, the mouse wheel on the tab steps to the next / previous node; Alt keeps a single node, Shift grows or shrinks a range of nodes that turn together. A child whose parent is also selected moves with its parent only. Every move or turn is one step of Studio's Undo.
   - **Shapes** (items): the Blend Shapes of the first selected item that has any, grouped by renderer, through KKPE (no favourites). KKPE keeps its editor off on a newly added item (normally switched on with right click > `Enable` in KKPE's window); the tab says so, and the first edit on it switches KKPE on for that item.
 - **Eyelash fix:** applying a saved expression (and everything on the Pad) now follows KKPE's eye link, as Timeline's `BS (renderer, L)` rows do. Previously the eyelashes stayed behind when an expression closed the eyes, until the Timeline was moved.
 
 Everything these buttons create is ordinary Timeline, KKPE, Studio item and Material Editor data. A recipient needs those plugins as before, not GIN.
 
-## Advanced mode helper — version 1.1.0
+## Advance mode life hack: no longer supported
 
-Right-click the original **KKPE** button to open Advanced mode as usual.
+GIN Advance mode life hack (larger KKPE Advanced mode controls, Blend Shape visibility templates, the Expressions library, the Bones +/- scrubs) is no longer developed or supported from v1.2.2: GIN Pad does its work in its own way. Its last version, **1.1.1**, stays downloadable as `GIN_Advance_Mode_LifeHack_v1.1.1.zip` in [v1.2.1](https://github.com/GoriGinsan/GIN_LifeHacks/releases/tag/v1.2.1), and its source is the tag `v1.2.1`. It was tested with KKPE 2.18.1 to 2.22.0 (HSPlugins r2.26) and will not be updated for later KKPE releases. If a KKPE update changes what it uses, it switches itself off, leaves KKPE as it is and says so in the BepInEx log.
 
-- Larger Advanced mode buttons, slider handles and scrollbars, with reduced spacing.
-- Hide/reveal individual Blend Shape rows without changing their values. Save named visibility templates.
-- Collapse Eyes and Mouth individually or together.
-- Hold and drag the native Bones +/- controls horizontally: right increases, left decreases. Shift gives finer control, Ctrl coarser control, and Escape reverses the current scrub gesture.
-- L/R selection buttons beside Copy Position / Rotation / Scale.
-- **Expressions** library: save a name and center-camera thumbnail, apply by clicking a thumbnail, and organize presets in named columns with vertical and horizontal scrolling. Delete asks for confirmation.
-
-Expression presets capture all existing Eyes / Mouth, Teeth and Eyebrows Blend Shapes, plus the exact named morph `kuti_ha.ha00_name_op`, independently of its numeric index. Bone scope:
-
-| Bones | Stored components |
-| --- | --- |
-| `cf_J_hitomi_tx_L`, `cf_J_hitomi_tx_R` | Position, Scale |
-| `cf_j_tang_01` | Position, Rotation, Scale |
-| `cf_j_tang_03`, `cf_j_tang_04`, `cf_j_tang_05` | Rotation, Scale |
-
-Missing bones or morphs are skipped and reported rather than mapped to unrelated indices. Different head mods may produce different results. Timeline playback can overwrite values it controls. Whole-expression Undo is not guaranteed.
-
-Templates: `UserData/GIN/AdvancedDisplay`. Expressions and thumbnails: `UserData/GIN/Expressions`. Back up these folders to move your library. All UI text added by GIN is English; native labels and user-created names keep their existing text.
+You may keep using it, or remove it: close Studio and delete `BepInEx/plugins/GIN Advance mode life hack.dll`. Its templates (`UserData/GIN/AdvancedDisplay`) and expressions (`UserData/GIN/Expressions`) stay on disk; nothing else reads them. Scenes are not affected, since it never stored anything of its own in them.
 
 ## Disable, uninstall and scene sharing
 
-Set the relevant plugin's **General → Enabled = false** in F1, or close Studio and remove only its GIN DLL. Saved expressions, templates and native scene edits remain. This setting removes the owned UI/hooks; it does not unload an assembly during runtime.
+Set the relevant plugin's **General → Enabled = false** in F1, or close Studio and remove only its GIN DLL. Saved maps, settings and native scene edits remain. This setting removes the owned UI/hooks; it does not unload an assembly during runtime.
 
 GIN does not introduce a scene data provider or custom Interpolable provider. Group diamonds display the original child keys; native Timeline keys, groups, interpolation curves and Shallty saved curve files keep their existing format. A recipient does not need GIN solely to replay those native edits, but still needs the scene's original Timeline, KKPE, NodesConstraints, assets and other dependencies. A scene saved with 1.1.0 (with Char Setup's rows and items and an item Blend Shape set on the Pad) was reopened and played in a fresh process with all three LifeHacks DLLs absent: the Timeline came back unchanged, KKPE's values too. See [verification scope](docs/VERIFICATION.md).
 
@@ -153,7 +142,7 @@ Source is in `src/`; start with the [source guide](docs/SOURCE.md) for the lifec
 python .\src\package.py --output dist
 ```
 
-Before a release, or when a new HSPlugins version comes out, check it without the game: `.\src\tools\upstream\check_upstream.ps1 -GamePath 'your Koikatsu game folder' -Release r2.26` (or `-Zip` with the release's `KK_HSPlugins_*.zip`). It lists what the release removed or changed compared with the Timeline / KKPE / NodesConstraints installed in that game, and runs the helpers' own start-up checks against the new DLLs (`PASS` = the helper switches on).
+Before a release, or when a new HSPlugins version comes out, check it without the game: `.\src\tools\upstream\check_upstream.ps1 -GamePath 'your Koikatsu game folder' -Release r2.26` (or `-Zip` with the release's `KK_HSPlugins_*.zip`). It lists what the release removed or changed compared with the Timeline / KKPE / NodesConstraints installed in that game, and runs the Timeline helper's own start-up check against the new Timeline.dll (`PASS` = the helper switches on).
 
 The Timeline helper is built twice: `src/Timeline/bin` holds the private edition with Char Setup, `src/Timeline/bin/public` the edition for distribution without it (`-Edition Private` / `Public` builds one of them). `package.py` packs the public edition; `--edition private` packs the other one into ZIPs marked `_private`.
 

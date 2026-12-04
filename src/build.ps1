@@ -2,12 +2,13 @@ param(
     [Parameter(Mandatory = $true)]
     [string] $GamePath,
 
-    [ValidateSet('All', 'Timeline', 'Advanced', 'Pad')]
+    [ValidateSet('All', 'Timeline', 'Pad')]
     [string] $Target = 'All',
 
     # Private: the author's own build, with Char Setup (Timeline\bin).
     # Public:  the build for distribution, without Char Setup (Timeline\bin\public).
-    # Only the Timeline plugin differs; Advanced and Pad are built once.
+    # Only the Timeline plugin differs; the Pad is built once.
+    # (GIN Advance mode life hack is no longer supported; its last source is the tag v1.2.1.)
     [ValidateSet('Both', 'Private', 'Public')]
     [string] $Edition = 'Both'
 )
@@ -42,11 +43,10 @@ $charSetupSources = @(
 
 $filenames = @{
     Timeline = 'GIN Timeline life hack.dll'
-    Advanced = 'GIN Advance mode life hack.dll'
     Pad      = 'GIN Pad life hack.dll'
 }
 
-foreach ($part in @('Timeline', 'Advanced', 'Pad')) {
+foreach ($part in @('Timeline', 'Pad')) {
     if ($Target -ne 'All' -and $Target -ne $part) {
         continue
     }

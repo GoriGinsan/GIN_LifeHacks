@@ -1,6 +1,6 @@
 # Source guide
 
-All three plugins target Koikatsu CharaStudio, BepInEx 5 and the game's .NET 3.5-era runtime. Build with `src/build.ps1`; the .NET SDK is not a game runtime dependency.
+Both plugins target Koikatsu CharaStudio, BepInEx 5 and the game's .NET 3.5-era runtime. Build with `src/build.ps1`; the .NET SDK is not a game runtime dependency.
 
 ## Shared
 
@@ -8,7 +8,7 @@ All three plugins target Koikatsu CharaStudio, BepInEx 5 and the game's .NET 3.5
 
 | File | Responsibility |
 | --- | --- |
-| `EndlessDrag.cs` | Drags that go on beyond the screen edge: the cursor is hidden and parked in the middle of the game's screen, the mouse's own movement (Unity's mouse axes) is used at the speed measured from the cursor's free movement, and the cursor returns on release. Used by the Pad's bars, drag buttons (the time button included) and Body figure, and the Advanced helper's scrub buttons. The Timeline helper does not use it and is built without it |
+| `EndlessDrag.cs` | Drags that go on beyond the screen edge: the cursor is hidden and parked in the middle of the game's screen, the mouse's own movement (Unity's mouse axes) is used at the speed measured from the cursor's free movement, and the cursor returns on release. Used by the Pad's bars, drag buttons (the time button included) and Body figure. The Timeline helper does not use it and is built without it |
 
 ## Timeline
 
@@ -20,7 +20,7 @@ The Timeline helper has two editions. `build.ps1` builds both by default: the pr
 | --- | --- |
 | `Attachment.cs` | Attach to native Timeline and restore owned changes on detach |
 | `NativeReflection.cs`, `Compatibility.cs` | Cached native member access and Harmony callbacks; `CheckNativeContract` lists every Timeline member the helper relies on and decides at attach whether it switches on (no list of accepted versions; `TestedTimelineBuilds` only changes the log); `OptionalIntegrationOff` reports a ShalltyUtils part that is skipped |
-| `Companions.cs` | Cached lookups of optional neighbours: GIN Advance, KKPE, ConfigurationManager |
+| `Companions.cs` | Cached lookups of optional neighbours: KKPE, ConfigurationManager, and an installed copy of the no longer supported GIN Advance mode life hack |
 | `Layout.cs`, `ToolbarPlacement.cs` | UI elements and placement around the resize handle and screen edges |
 | `CandidatePanel.cs` | Right-side Interpolables browser and original row restoration |
 | `Input.cs`, `InputFocus.cs`, `PointerHooks.cs` | Shortcut routing, typing protection and native pointer hooks |
@@ -37,15 +37,9 @@ The Timeline helper has two editions. `build.ps1` builds both by default: the pr
 | `FaceRows.cs` | Services for GIN Pad life hack: whole-face key, keys for rows of named bones / guide objects / renderers, and which Blend Shapes the keys use |
 | `KeyDelay.cs` | Delay Key for GIN Pad life hack: keys of the body parts the Pad edits written a part's delay after the playhead (Auto Key, Key now) |
 
-## Advanced mode
+## Advanced mode (no longer supported)
 
-Start with `src/Advanced/Plugin.cs` for settings and lifecycle. `AdvancedUi.cs` owns the adapter state and patch installation. Its partial files keep the same runtime class while separating styles, Blend Shape visibility, bone controls, transpilers and display templates.
-
-`AdvancedUi.TimelineRows.cs` adds the Blend Shapes "Timeline 0:00" buttons. It builds a template and hands it to `GinTimelineHack.Plugin.RegisterTracksFromXml` through reflection; neither plugin references the other at compile time.
-
-`KkpeContract.cs` lists every KKPE type and member the adapter patches or reads; `AdvancedUi` checks it before patching anything, instead of a list of accepted KKPE versions.
-
-`ExpressionData.cs` defines the existing XML data and storage helpers. `ExpressionRuntime.cs` captures and applies native character values. `ExpressionLibrary.cs` manages the library and storage; `ExpressionLibrary.Drawing.cs` draws it. `NativeReflection.cs` contains the shared `ReflectionAccess` helper.
+GIN Advance mode life hack is no longer built or supported from v1.2.2. Its last source, 1.1.1, is the tag `v1.2.1` (`src/Advanced`, with `KkpeContract.cs`, the member check it ran against KKPE).
 
 ## Pad
 
@@ -79,8 +73,8 @@ One IMGUI rule shapes `PadWindow`: a click may only *request* a change of what i
 
 - Keep plugin GUIDs, configuration section/key names and saved XML identities stable.
 - Retain native method/field names used by Harmony and reflection. Small changes to those strings can break attachment or input routing.
-- Upstream checks go by members, not version numbers. A new Timeline or KKPE member the code starts to use goes into `CheckNativeContract` (`Compatibility.cs`) or `KkpeContract.Members`, so a release without it keeps the helper off with a named reason instead of failing later. Code for optional upstream features (Auto Key's `Interpolate`, `FindOccupant`) looks the member up where it is used and works without it. Another plugin (ShalltyUtils) that changes may switch off only the part that works with it (`OptionalIntegrationOff`), never the whole helper. After an in-game run with a new upstream version, add it to `TestedTimelineBuilds` / `KkpeContract.TestedBuilds`.
-- `src/tools/upstream/check_upstream.ps1` checks a new HSPlugins release without the game: `UpstreamDiff.cs` lists removed or changed members and changed method IL, `ContractCheck.cs` runs the helpers' own checks against the new DLLs. Both are compiled into `src/tools/upstream/obj` and are not part of any plugin.
+- Upstream checks go by members, not version numbers. A new Timeline member the code starts to use goes into `CheckNativeContract` (`Compatibility.cs`), so a release without it keeps the helper off with a named reason instead of failing later. Code for optional upstream features (Auto Key's `Interpolate`, `FindOccupant`) looks the member up where it is used and works without it. Another plugin (ShalltyUtils) that changes may switch off only the part that works with it (`OptionalIntegrationOff`), never the whole helper. After an in-game run with a new upstream version, add it to `TestedTimelineBuilds`.
+- `src/tools/upstream/check_upstream.ps1` checks a new HSPlugins release without the game: `UpstreamDiff.cs` lists removed or changed members and changed method IL, `ContractCheck.cs` runs the Timeline helper's own check against the new Timeline.dll. Both are compiled into `src/tools/upstream/obj` and are not part of any plugin.
 - Keep partial-class field initializers in their original files and order; method files may be separated without moving startup state.
 - Do not add GIN-only scene providers for native Timeline keys or KKPE values. New rows are created by the native providers (`InterpolableModel`), exactly as the native scene loader does.
 - The plugin version lives in one place: `Plugin.Version` in each `Plugin.cs`. `package.py` reads it.

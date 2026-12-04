@@ -975,7 +975,8 @@ namespace GinPadHack
             BodyPart leftHand = Part("L.Hand"), rightHand = Part("R.Hand"), knee = Part("L.Knee");
             GuideObject hand = target.IkTarget(leftHand.Name).guideObject, otherHand = target.IkTarget(rightHand.Name).guideObject;
             GuideObject kneeGuide = target.IkTarget(knee.Name).guideObject;
-            Require(CanTurn(target, leftHand) && CanTurn(target, rightHand) && CanTurn(target, Part("Body")) && CanTurn(target, Part("L.Foot")), "hands, feet and Body turn");
+            Require(CanTurn(target, leftHand) && CanTurn(target, rightHand) && CanTurn(target, Part("L.Foot")), "hands and feet turn");
+            Require(!CanTurn(target, Part("Body")), "Body does not turn (Studio makes the hips' target without rotation)");
 
             Vector3 handPos = hand.changeAmount.pos, otherPos = otherHand.changeAmount.pos, kneePos = kneeGuide.changeAmount.pos;
             Vector3 handRot = hand.changeAmount.rot, otherRot = otherHand.changeAmount.rot, kneeRot = kneeGuide.changeAmount.rot;
@@ -1024,7 +1025,7 @@ namespace GinPadHack
                 Vector3 rotBeforeMove = hand.changeAmount.rot;
                 DragSelection(target, leftHand, new Vector2(30f, -20f), false);
                 Require((hand.changeAmount.pos - handPos).sqrMagnitude > 0.0001f && hand.changeAmount.rot == rotBeforeMove, "back in Move mode a drag moves the hand and keeps its turn");
-                return "a drag turns hands, feet and Body (the same world turn for every selected target), the knee " + (kneeTurns ? "turns too" : "stays put")
+                return "a drag turns hands and feet (the same world turn for every selected target), Body does not, the knee " + (kneeTurns ? "turns too" : "stays put")
                     + "; Root turns around the vertical on a plain drag, tilts on a right drag, one Undo change; Move mode moves again";
             }
             finally

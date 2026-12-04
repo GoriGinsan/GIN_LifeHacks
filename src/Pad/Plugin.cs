@@ -39,7 +39,7 @@ namespace GinPadHack
     public sealed partial class Plugin : BaseUnityPlugin
     {
         public const string Guid = "local.kkworkshop.0a52b20541f5.gin-pad-life-hack";
-        public const string Version = "1.1.0";
+        public const string Version = "1.1.1";
         const string ToolbarIconResource = "ToolbarIcon.png";
 
         internal const float DefaultSensitivity = 0.6f;

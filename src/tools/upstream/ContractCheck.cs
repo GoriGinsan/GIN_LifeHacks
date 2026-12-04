@@ -1,5 +1,5 @@
-// Runs the plugins' own upstream checks outside the game, against the Timeline / KKPE DLLs of a
-// new HSPlugins release: the same code that decides in Studio whether a helper switches on.
+// Runs the Timeline helper's own upstream check outside the game, against the Timeline DLL of a
+// new HSPlugins release: the same code that decides in Studio whether the helper switches on.
 // Built and run by check_upstream.ps1; not part of any plugin.
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ static class ContractCheck
     static readonly List<string> searchDirs = new List<string>();
     static readonly Dictionary<string, string> preferred = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-    // args: <game folder> <GIN Timeline DLL> <GIN Advanced DLL> <upstream Timeline.dll or -> <upstream KKPE.dll or ->
+    // args: <game folder> <GIN Timeline DLL> <upstream Timeline.dll>
     static int Main(string[] args)
     {
         string game = args[0];
@@ -22,20 +22,8 @@ static class ContractCheck
         searchDirs.Add(Path.Combine(game, @"BepInEx\plugins"));
         AppDomain.CurrentDomain.AssemblyResolve += Resolve;
 
-        int failures = 0;
-        if (args[3] != "-")
-        {
-            preferred["Timeline"] = Path.GetFullPath(args[3]);
-            failures += Run("Timeline", args[3], args[1], "GinTimelineHack.Plugin", "CheckNativeContract");
-        }
-
-        if (args[4] != "-")
-        {
-            preferred["KKPE"] = Path.GetFullPath(args[4]);
-            failures += Run("KKPE", args[4], args[2], "GinAdvanceHack.KkpeContract", "Check");
-        }
-
-        return failures;
+        preferred["Timeline"] = Path.GetFullPath(args[2]);
+        return Run("Timeline", args[2], args[1], "GinTimelineHack.Plugin", "CheckNativeContract");
     }
 
     static int Run(string label, string upstream, string gin, string typeName, string method)

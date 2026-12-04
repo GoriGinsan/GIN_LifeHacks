@@ -1,5 +1,14 @@
 # Changes
 
+## v1.2.2 — Timeline helper 1.2.2, GIN Pad life hack 1.1.1; Advanced helper no longer supported
+
+Bundle: Timeline helper 1.2.2 + GIN Pad life hack 1.1.1.
+
+- **GIN Advance mode life hack is no longer supported.** It is no longer built or packed, and its source is gone from `main` (the tag `v1.2.1` keeps it, and the v1.2.1 release keeps its last ZIP, 1.1.1). GIN Pad does its work in its own way. The Timeline helper still cooperates with an installed copy (its focus checks and `RegisterTracksFromXml` are unchanged).
+- **Timeline helper 1.2.2:** `CheckNativeContract` also checks `Timeline._interpolables`, `Timeline.SeekPlaybackTime(float)` and `GroupNode<InterpolableGroup>.obj`, which Auto Key's `Add missing rows`, the group commands and folder handling already used. Every Timeline from 1.4.2 to 1.6.0 still passes.
+- **GIN Pad 1.1.1, Rotate mode:** the Pad said that `Body` turns in `Rotate`; Studio makes the hips' IK target without rotation (`AddObjectAssist.InitIKTarget`), so the button was dimmed and did nothing. The status line, the comments and the README now name hands, feet and `Root` only, and the Pad's own check expects exactly that (it failed before, on every HSPlugins release).
+- `check_upstream.ps1` / `ContractCheck.cs` check the Timeline helper only.
+
 ## v1.2.1 — HSPlugins r2.26 (Timeline 1.6.0, KKPE 2.22.0)
 
 Bundle: Timeline helper 1.2.1 + Advanced mode helper 1.1.1 + GIN Pad life hack 1.1.0 (unchanged, the v1.2.0 binary).

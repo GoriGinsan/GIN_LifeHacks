@@ -19,7 +19,7 @@ namespace GinPadHack
     // Move / Rotate: what a drag on a grey button (and on Root) does. The wheel on the figure picks
     // it by its direction, wheel up Move, wheel down Rotate, so turning it too far changes nothing;
     // the "Move" / "Rotate" buttons beside "Key now" show it and switch it too. In Rotate mode the
-    // grey buttons that turn (hands, feet, Body) are amber, the others are dimmed. Green buttons
+    // grey buttons that turn (hands and feet) are amber, the others are dimmed. Green buttons
     // always turn their bone. Rotate is off after every Studio start.
     //
     // Editing, always applied to the whole selection:
@@ -447,7 +447,8 @@ namespace GinPadHack
             return ik != null && ik.active && target.Character.oiCharInfo.enableIK;
         }
 
-        // Whether Studio lets this IK target turn (hands, feet and Body do).
+        // Whether Studio lets this IK target turn: hands and feet do. Body's target (the hips) does not;
+        // Studio makes it without rotation (AddObjectAssist.InitIKTarget).
         static bool CanTurn(PadTarget target, BodyPart part)
         {
             OCIChar.IKInfo ik = target.IkTarget(part.Name);
@@ -457,7 +458,7 @@ namespace GinPadHack
         void SetRotateMode(bool on)
         {
             rotateMode = on;
-            Status(on ? "Rotate: a drag turns hands, feet, Body and Root (wheel up: Move)" : "Move: a drag moves IK targets and Root (wheel down: Rotate)");
+            Status(on ? "Rotate: a drag turns hands, feet and Root (wheel up: Move)" : "Move: a drag moves IK targets and Root (wheel down: Rotate)");
         }
 
         void Press(PadTarget target, BodyPart part, bool addOrRemove)

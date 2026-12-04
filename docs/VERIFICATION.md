@@ -1,5 +1,25 @@
 # Verification
 
+## v1.2.2, checked 2026-12-04
+
+Timeline helper 1.2.2 (public edition) + GIN Pad life hack 1.1.1, compiled against Timeline 1.5.6 of the author's game. The Advanced helper was not installed: it is no longer supported, and the test reports it as not installed instead of failing. Koikatsu CharaStudio / Unity 5.6.2f1 / BepInEx 5.4.23.2, the marked isolated test game, vanilla character, HSPlugins r2.26 (Timeline 1.6.0.0, KKPE 2.22.0.0, NodesConstraints 1.7.0.0), ShalltyUtils 1.3.2, one batch run (`-batchmode -nographics`) and one rendered run.
+
+| Check | Result |
+| --- | --- |
+| Timeline helper | Attached (`Validated Timeline 1.6.0.0`) with the three members added to the startup check (`SeekPlaybackTime`, `_interpolables`, `GroupNode.obj`); the 26 Timeline PASS lines are the same as with v1.2.1 on r2.26, in both runs |
+| Pad: Body Rotate mode | PASS (it failed with v1.1.0): a drag turns hands and feet, the same world turn for every selected target; Body does not turn, since Studio makes the hips' IK target without rotation; the knee stays put; Root turns around the vertical on a plain drag and tilts on a right drag, one Undo step; Move mode moves again |
+| Pad: other checks | The same results as with v1.1.0 on r2.26: 18 PASS in the batch run, 19 in the rendered run. Unchanged known FAILs: `keying` in both (this test has no Char Setup rows, so "No Timeline rows for cf_j_neck") and `scrolling` in the batch run only (it passed in the rendered run, where `gizmo block` passed too) |
+| Screen (rendered run) | Timeline 1.6 window with the helper's buttons above the rows, the right-hand candidate list and the group rows |
+| Contract check without the game | `check_upstream.ps1` / `ContractCheck` with the Timeline helper 1.2.2 against the KK packages of HSPlugins r2.10 to r2.26: PASS for Timeline 1.4.2, 1.5.1, 1.5.2, 1.5.3, 1.5.5.1, 1.5.6, 1.6.0; refused: Timeline 1.2 / 1.4.0 (older than tested) |
+| Published files | The DLLs contain no local paths or debug file names |
+
+Not run: physical mouse and keyboard input, the private edition with Char Setup, Timeline 1.5.1 to 1.5.5 in the game (contract check only), a ShalltyUtils whose internals differ. After every run the test game's own files were put back (hashes compared).
+
+| Runtime DLL | Plugin version | SHA256 |
+| --- | --- | --- |
+| GIN Timeline life hack.dll | 1.2.2 | `1F0AA0A467CC344E0809470F2EBD92933D445CE186B779F0130DDB067D74435E` |
+| GIN Pad life hack.dll | 1.1.1 | `61FA5C9DC5CB9D6D92349E9DE73E9E5CE2FB1761847639370DE2DC37505D90C2` |
+
 ## v1.2.1, checked 2026-12-04
 
 Timeline helper 1.2.1 (public edition) + Advanced helper 1.1.1 + GIN Pad life hack 1.1.0 (the v1.2.0 binary), compiled against Timeline 1.5.6 of the author's game. Koikatsu CharaStudio / Unity 5.6.2f1 / BepInEx 5.4.23.2, the marked isolated test game, vanilla character, ShalltyUtils 1.3.2, batch runs (`-batchmode -nographics`) and one rendered run.
