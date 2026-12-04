@@ -32,7 +32,7 @@ namespace GinTimelineHack
 
         void InstallGroupInteraction()
         {
-            // Verified names/signatures in Timeline 1.4.2 and 1.5.6. Groups remain display-only.
+            // Also part of CheckNativeContract, which ran before Attach. Groups remain display-only.
             RequireField(typeof(Native), "_areaSelectFirstPoint", typeof(Vector2), false);
             RequireField(typeof(Native), "_isAreaSelecting", typeof(bool), false);
             RequireField(typeof(Native), "_selectionArea", typeof(RectTransform), false);
@@ -63,32 +63,51 @@ namespace GinTimelineHack
                     continue;
                 }
 
-                performanceModeField = RequireField(shalltyPerformanceType, "performanceMode", typeof(bool), true);
-                performanceDisplayField = RequireField(
-                    shalltyPerformanceType,
-                    "display",
-                    typeof(Native).GetNestedType("KeyframeDisplay", BindingFlags.NonPublic),
-                    true);
-                performanceKeysField = RequireField(shalltyPerformanceType, "allKeyframes", typeof(List<Key>), true);
-                performanceDraggingField = RequireField(shalltyPerformanceType, "isDraggin", typeof(bool), true);
-                performancePointsField = RequireField(shalltyPerformanceType, "allKeyframesPoints", typeof(List<Vector2>), true);
-                performanceLinesField = shalltyPerformanceType.GetField("allKeyframesLines", StaticFlags);
-                performanceSelectedLinesField = shalltyPerformanceType.GetField("allSelectedKeyframesLines", StaticFlags);
-                if (performanceLinesField == null || performanceSelectedLinesField == null || performanceLinesField.FieldType != performanceSelectedLinesField.FieldType)
+                try
                 {
-                    throw new NotSupportedException("ShalltyUtils performance line contract differs");
+                    InstallPerformanceModeBridge();
                 }
-
-                performanceGenerateLines = RequireMethod(
-                    shalltyPerformanceType,
-                    "GenerateKeyframesLines",
-                    typeof(void),
-                    true,
-                    performanceLinesField.FieldType,
-                    typeof(List<Vector2>));
-                MethodInfo update = RequireMethod(shalltyPerformanceType, "UpdateKeyframes", typeof(void), true);
-                harmony.Patch(update, null, H("GroupPerformanceUpdated"), null, null, null);
+                catch (Exception e)
+                {
+                    // Only the Performance Mode bridge is lost; groups keep working with Performance Mode off.
+                    shalltyPerformanceType = null;
+                    performanceModeField = performanceDisplayField = performanceKeysField = performanceDraggingField = null;
+                    performancePointsField = performanceLinesField = performanceSelectedLinesField = null;
+                    performanceGenerateLines = null;
+                    OptionalIntegrationOff(assembly, "its Performance Mode differs (" + Error(e) + ")",
+                        "collapsed group rows may not show or move keys while ShalltyUtils Performance Mode is on");
+                }
             }
+        }
+
+        // Reads ShalltyUtils' Performance Mode state, so group rows also work while it draws keys itself.
+        void InstallPerformanceModeBridge()
+        {
+            performanceModeField = RequireField(shalltyPerformanceType, "performanceMode", typeof(bool), true);
+            performanceDisplayField = RequireField(
+                shalltyPerformanceType,
+                "display",
+                typeof(Native).GetNestedType("KeyframeDisplay", BindingFlags.NonPublic),
+                true);
+            performanceKeysField = RequireField(shalltyPerformanceType, "allKeyframes", typeof(List<Key>), true);
+            performanceDraggingField = RequireField(shalltyPerformanceType, "isDraggin", typeof(bool), true);
+            performancePointsField = RequireField(shalltyPerformanceType, "allKeyframesPoints", typeof(List<Vector2>), true);
+            performanceLinesField = shalltyPerformanceType.GetField("allKeyframesLines", StaticFlags);
+            performanceSelectedLinesField = shalltyPerformanceType.GetField("allSelectedKeyframesLines", StaticFlags);
+            if (performanceLinesField == null || performanceSelectedLinesField == null || performanceLinesField.FieldType != performanceSelectedLinesField.FieldType)
+            {
+                throw new NotSupportedException("ShalltyUtils performance line contract differs");
+            }
+
+            performanceGenerateLines = RequireMethod(
+                shalltyPerformanceType,
+                "GenerateKeyframesLines",
+                typeof(void),
+                true,
+                performanceLinesField.FieldType,
+                typeof(List<Vector2>));
+            MethodInfo update = RequireMethod(shalltyPerformanceType, "UpdateKeyframes", typeof(void), true);
+            harmony.Patch(update, null, H("GroupPerformanceUpdated"), null, null, null);
         }
 
         void ResetGroupInteraction()

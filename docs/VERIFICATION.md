@@ -1,5 +1,28 @@
 # Verification
 
+## v1.2.1, checked 2026-12-04
+
+Timeline helper 1.2.1 (public edition) + Advanced helper 1.1.1 + GIN Pad life hack 1.1.0 (the v1.2.0 binary), compiled against Timeline 1.5.6 of the author's game. Koikatsu CharaStudio / Unity 5.6.2f1 / BepInEx 5.4.23.2, the marked isolated test game, vanilla character, ShalltyUtils 1.3.2, batch runs (`-batchmode -nographics`) and one rendered run.
+
+| Check | Result |
+| --- | --- |
+| The report | v1.2.0 with HSPlugins r2.26 (Timeline 1.6.0.0, KKPE 2.22.0.0, NodesConstraints 1.7.0.0): log `Supported Timeline builds: 1.4.2 / 1.5.6.0; detected 1.6.0.0` and `Inspected KKPE APIs: 2.18.1.0 and 2.21.5.0; found 2.22.0.0`; Timeline and Advanced checks FAIL (not attached), Pad `Key now`: "GIN Timeline life hack is not attached" |
+| What r2.26 changed | Member lists and IL of Timeline 1.5.6 → 1.6.0, KKPE 2.21.5 → 2.22.0, NodesConstraints 1.6.3 → 1.7.0 compared with Mono.Cecil: nothing removed or re-signed; changed bodies are Timeline `Init` and `Update`, KKPE's Dynamic Bone editor and `MainWindow.OnCharaSave` / `OnSceneSave` / `OnDestroy`, NodesConstraints internals. None of them is patched or called by the helpers |
+| v1.2.1 on r2.26 | Timeline helper: attached (`Validated Timeline 1.6.0.0`), Enabled OFF/ON, and all 25 existing Timeline checks PASS (insertion, S, odd/even, `FindOccupant` collision policy, groups, ShalltyUtils Performance Mode mixed Alt-drag, reorder, folders, candidates, camera guard, cleanup). Advanced helper: attached to KKPE 2.22.0.0, Enabled OFF/ON, UI and expression checks PASS. Pad: the same results as on r2.25 (below) |
+| v1.2.1 on r2.25 | Timeline 1.5.6 + KKPE 2.21.5 + NodesConstraints 1.6.3: the same PASS lines as on r2.26 |
+| Pad | 17 PASS on both. Three Pad checks FAIL with v1.2.1 and equally with the released v1.2.0 on r2.25, so they do not come from r2.26 or this change: `Body Rotate mode` (v1.2.0 was released untested), `keying` (this test run has no Char Setup rows; with v1.2.1 the Pad now reaches the Timeline helper and reports "No Timeline rows for cf_j_neck"), and `scrolling` in batch runs only (it passed in the rendered run, where instead `gizmo block` found no gizmo) |
+| Screens (rendered run, r2.26) | Timeline 1.6 window with the helper's buttons above the rows, the right-hand candidate list and the group rows; KKPE Advanced mode with the helper's rows (`Display templates`, `Key all`, `Key filtered`, `Expressions`) |
+| Private edition | The Timeline helper with Char Setup, on r2.26: the same PASS lines; Char Setup itself was not run |
+| Contract check without the game | `check_upstream.ps1` / `ContractCheck` against the KK packages of HSPlugins r2.10 to r2.26: PASS for Timeline 1.4.2, 1.5.1, 1.5.2, 1.5.3, 1.5.5.1, 1.5.6, 1.6.0 and KKPE 2.18.1, 2.20, 2.21.2, 2.21.4, 2.21.5, 2.22.0; refused: Timeline 1.2 / 1.4.0 and KKPE 2.17 (older than tested; KKPE 2.17 also lacks `BlendShapesEditor._blendRenderers`, `_faceRenderer` and `BlendRenderer`) |
+
+Not run: a ShalltyUtils whose internals differ (the new soft path is compiled and reviewed, not exercised), physical mouse and keyboard input, Char Setup, Timeline 1.5.1 to 1.5.5 in the game (contract check only). After every run the test game's own files were put back.
+
+| Runtime DLL | Plugin version | SHA256 |
+| --- | --- | --- |
+| GIN Timeline life hack.dll | 1.2.1 | `3983BADEE0E62AE8F1861ACE9C86E0F09935D5CB642BCF5E5B2E506084FC6ABC` |
+| GIN Advance mode life hack.dll | 1.1.1 | `BAAD32214C374614E888CC22CA3174A18B7673D5118C96FE5F4D1A15D13CC234` |
+| GIN Pad life hack.dll | 1.1.0 | `DEFCF1120046E4E469F8CCA453924997D8695161FE8346AD6BB842364A4F3045` |
+
 ## v1.2.0, built 2026-11-27
 
 Timeline helper 1.2.0 (public edition, without Char Setup) + GIN Pad life hack 1.1.0 + Advanced helper 1.1.0. Checked: all plugins compile against Timeline 1.5.6, KKPE and Material Editor 3.12 of the author's game; the new Pad checks (`Body Rotate mode`, `Body Ctrl scale`) are part of the Pad's check run. They were **not run in the game**: Delay Key, Root, Move / Rotate, Ctrl scaling and Auto Key's `Add missing rows` (including its Material Editor hook) are untested in Studio. The Advanced helper is the unchanged v1.1.0 binary (byte-equal to the release asset of v1.1.0).

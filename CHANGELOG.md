@@ -1,5 +1,15 @@
 # Changes
 
+## v1.2.1 — HSPlugins r2.26 (Timeline 1.6.0, KKPE 2.22.0)
+
+Bundle: Timeline helper 1.2.1 + Advanced mode helper 1.1.1 + GIN Pad life hack 1.1.0 (unchanged, the v1.2.0 binary).
+
+- **HSPlugins r2.26 works again.** v1.2.0 accepted only the Timeline and KKPE versions it had been tested with, so with r2.26 the Timeline helper stayed off (`Supported Timeline builds: 1.4.2 / 1.5.6.0; detected 1.6.0.0`), the Advanced helper too (`Inspected KKPE APIs: 2.18.1.0 and 2.21.5.0; found 2.22.0.0`), and GIN Pad's keys failed because they go through the Timeline helper. r2.26 removed or changed nothing the helpers use (it only adds members; the methods they patch are unchanged).
+- **Members instead of version numbers.** Timeline helper: `CheckNativeContract` checks every Timeline field, method and property the helper and its always-installed hooks use, with their types and signatures. Advanced helper: `KkpeContract` does the same for KKPE before anything is patched. A version that passes is used; a version that was not tested in the game is named in a log warning. If anything is missing the helper stays off, Timeline / KKPE stay untouched, and one log line lists every difference (not only the first). Versions older than the oldest tested ones (Timeline 1.4.2, KKPE 2.18.1) are refused. Timeline 1.5.1 to 1.5.5, which v1.2.0 refused, now pass.
+- Optional Timeline 1.5.6 behaviour (`FindOccupant`, approximately equal key times) is used whenever Timeline has it, instead of only on exactly 1.5.6.
+- **ShalltyUtils:** if its key insertion handler or its Performance Mode no longer matches, the Timeline helper skips only that adjustment, says so in the log and keeps working; before, it switched off entirely. The requirement of ShalltyUtils 1.3.1 or later from Timeline 1.5.6 on stays.
+- **Release check without the game:** `src/tools/upstream/check_upstream.ps1` compares a new HSPlugins release with the installed Timeline / KKPE / NodesConstraints (removed or changed members, methods whose IL changed) and runs the helpers' own start-up checks against the new DLLs.
+
 ## v1.2.0 — Add missing rows, Move / Rotate, Ctrl scaling, Delay Key
 
 Bundle: Timeline helper 1.2.0 + GIN Pad life hack 1.1.0 + Advanced mode helper 1.1.0 (unchanged, the v1.1.0 binary). Built and released; not yet run in the game.

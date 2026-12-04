@@ -19,7 +19,7 @@ The Timeline helper has two editions. `build.ps1` builds both by default: the pr
 | File | Responsibility |
 | --- | --- |
 | `Attachment.cs` | Attach to native Timeline and restore owned changes on detach |
-| `NativeReflection.cs`, `Compatibility.cs` | Cached native member access, Harmony callbacks and supported API contracts |
+| `NativeReflection.cs`, `Compatibility.cs` | Cached native member access and Harmony callbacks; `CheckNativeContract` lists every Timeline member the helper relies on and decides at attach whether it switches on (no list of accepted versions; `TestedTimelineBuilds` only changes the log); `OptionalIntegrationOff` reports a ShalltyUtils part that is skipped |
 | `Companions.cs` | Cached lookups of optional neighbours: GIN Advance, KKPE, ConfigurationManager |
 | `Layout.cs`, `ToolbarPlacement.cs` | UI elements and placement around the resize handle and screen edges |
 | `CandidatePanel.cs` | Right-side Interpolables browser and original row restoration |
@@ -42,6 +42,8 @@ The Timeline helper has two editions. `build.ps1` builds both by default: the pr
 Start with `src/Advanced/Plugin.cs` for settings and lifecycle. `AdvancedUi.cs` owns the adapter state and patch installation. Its partial files keep the same runtime class while separating styles, Blend Shape visibility, bone controls, transpilers and display templates.
 
 `AdvancedUi.TimelineRows.cs` adds the Blend Shapes "Timeline 0:00" buttons. It builds a template and hands it to `GinTimelineHack.Plugin.RegisterTracksFromXml` through reflection; neither plugin references the other at compile time.
+
+`KkpeContract.cs` lists every KKPE type and member the adapter patches or reads; `AdvancedUi` checks it before patching anything, instead of a list of accepted KKPE versions.
 
 `ExpressionData.cs` defines the existing XML data and storage helpers. `ExpressionRuntime.cs` captures and applies native character values. `ExpressionLibrary.cs` manages the library and storage; `ExpressionLibrary.Drawing.cs` draws it. `NativeReflection.cs` contains the shared `ReflectionAccess` helper.
 
@@ -77,6 +79,8 @@ One IMGUI rule shapes `PadWindow`: a click may only *request* a change of what i
 
 - Keep plugin GUIDs, configuration section/key names and saved XML identities stable.
 - Retain native method/field names used by Harmony and reflection. Small changes to those strings can break attachment or input routing.
+- Upstream checks go by members, not version numbers. A new Timeline or KKPE member the code starts to use goes into `CheckNativeContract` (`Compatibility.cs`) or `KkpeContract.Members`, so a release without it keeps the helper off with a named reason instead of failing later. Code for optional upstream features (Auto Key's `Interpolate`, `FindOccupant`) looks the member up where it is used and works without it. Another plugin (ShalltyUtils) that changes may switch off only the part that works with it (`OptionalIntegrationOff`), never the whole helper. After an in-game run with a new upstream version, add it to `TestedTimelineBuilds` / `KkpeContract.TestedBuilds`.
+- `src/tools/upstream/check_upstream.ps1` checks a new HSPlugins release without the game: `UpstreamDiff.cs` lists removed or changed members and changed method IL, `ContractCheck.cs` runs the helpers' own checks against the new DLLs. Both are compiled into `src/tools/upstream/obj` and are not part of any plugin.
 - Keep partial-class field initializers in their original files and order; method files may be separated without moving startup state.
 - Do not add GIN-only scene providers for native Timeline keys or KKPE values. New rows are created by the native providers (`InterpolableModel`), exactly as the native scene loader does.
 - The plugin version lives in one place: `Plugin.Version` in each `Plugin.cs`. `package.py` reads it.

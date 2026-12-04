@@ -16,7 +16,7 @@ namespace GinAdvanceHack
     public sealed partial class Plugin : BaseUnityPlugin
     {
         public const string Guid = "local.kkworkshop.0a52b20541f5.gin-advance-life-hack";
-        public const string Version = "1.1.0";
+        public const string Version = "1.1.1";
         internal static Plugin Instance;
         internal ConfigEntry<bool> Enabled, LargeControls, CompactSpacing, VisibilityTools, ScrubBones, TwinShortcut, Expressions;
         internal ConfigEntry<int> ButtonHeight, ThumbSize;
@@ -151,7 +151,17 @@ namespace GinAdvanceHack
                     ui = new AdvancedUi(this);
                     Library = new ExpressionLibrary(Path.Combine(Paths.GameRootPath, "UserData/GIN/Expressions"), Report);
                     inputShield = new UiInputShield();
-                    Logger.LogInfo("GIN Advanced mode life hack " + Version + " attached to KKPE " + kkpe.Assembly.GetName().Version + ".");
+                    Version kkpeVersion = kkpe.Assembly.GetName().Version;
+                    if (KkpeContract.Tested(kkpeVersion))
+                    {
+                        Logger.LogInfo("GIN Advanced mode life hack " + Version + " attached to KKPE " + kkpeVersion + ".");
+                    }
+                    else
+                    {
+                        Logger.LogWarning("KKPE " + kkpeVersion + " has not been tested with GIN Advanced mode life hack " + Version +
+                            " (tested: " + KkpeContract.TestedText() + "). Every KKPE member the helper uses is present, so it is on. " +
+                            "If something misbehaves, set F1 > GIN Advance mode life hack > Enabled = false and report it.");
+                    }
                 }
                 catch (Exception ex)
                 {

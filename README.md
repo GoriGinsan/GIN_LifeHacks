@@ -1,6 +1,6 @@
 # GIN LifeHacks
 
-**[Download GIN LifeHacks v1.2.0 (installation ZIP)](https://github.com/GoriGinsan/GIN_LifeHacks/releases/download/v1.2.0/GIN_LifeHacks_v1.2.0.zip)**
+**[Download GIN LifeHacks v1.2.1 (installation ZIP)](https://github.com/GoriGinsan/GIN_LifeHacks/releases/download/v1.2.1/GIN_LifeHacks_v1.2.1.zip)**
 
 Animation workflow helpers for **Koikatsu CharaStudio**. Three independent BepInEx 5 plugins improve Timeline and KKPE Advanced mode and add a small posing and expression window (GIN Pad, the `IK QOL` button), while using the existing editing and scene data of Timeline, KKPE and Studio.
 
@@ -13,13 +13,23 @@ Animation workflow helpers for **Koikatsu CharaStudio**. Three independent BepIn
 
 ### [Download the latest ShalltyUtils — maintained Lusiocc fork](https://github.com/Lusiocc/ShalltyUtils/releases/latest)
 
-Checked on **2026-11-19**: the official latest pages identify **HSPlugins r2.25 / Timeline 1.5.6** and **ShalltyUtils 1.3.2**. The HSPlugins publisher explicitly requires the updated ShalltyUtils fork for this release: [upstream compatibility notice](https://github.com/IllusionMods/HSPlugins/releases/tag/r2.25). Download and replace both separately; remove duplicate old copies.
+Checked on **2026-12-04**: the official latest pages identify **HSPlugins r2.26 / Timeline 1.6.0 / KKPE 2.22.0** and **ShalltyUtils 1.3.2**. Since HSPlugins r2.25 (Timeline 1.5.6) the publisher requires the updated ShalltyUtils fork: [upstream compatibility notice](https://github.com/IllusionMods/HSPlugins/releases/tag/r2.25). Download and replace both separately; remove duplicate old copies.
 
-**GIN Advance mode life hack and GIN Pad life hack also need KKPE**, available from the same [official HSPlugins Releases](https://github.com/IllusionMods/HSPlugins/releases/latest). The tested KKPE version is **2.21.5**. F1 configuration requires your existing BepInEx Configuration Manager.
+**GIN Advance mode life hack and GIN Pad life hack also need KKPE**, available from the same [official HSPlugins Releases](https://github.com/IllusionMods/HSPlugins/releases/latest). F1 configuration requires your existing BepInEx Configuration Manager.
 
-Timeline helper 1.1.0, Advanced helper 1.1.0 and GIN Pad 1.0.0 were runtime-tested with Timeline 1.5.6 + KKPE 2.21.5 + ShalltyUtils 1.3.2 (the earlier 1.0.6 was also tested with ShalltyUtils 1.3.1; 1.3.1 was not re-run for 1.1.0). Future upstream releases require a fresh compatibility check; this page does not promise support for an unreleased or untested version. This is a Koikatsu build, not a Koikatsu Sunshine build.
+**Tested in the game:** v1.2.1 with HSPlugins r2.26 (Timeline 1.6.0 + KKPE 2.22.0 + NodesConstraints 1.7.0) and with r2.25 (Timeline 1.5.6 + KKPE 2.21.5), both with ShalltyUtils 1.3.2. Earlier releases were tested with Timeline 1.4.2 / 1.5.6 and KKPE 2.18.1 / 2.21.5. This is a Koikatsu build, not a Koikatsu Sunshine build.
+
+**Newer HSPlugins releases:** from v1.2.1 the helpers do not refuse a Timeline or KKPE version they have not seen. At start they check every Timeline / KKPE member they use. When all are there they switch on, and an untested version is named in the BepInEx log. When something they rely on was changed they stay off, leave Timeline and KKPE exactly as they are and name every difference in one log line; please report that line in [Issues](https://github.com/GoriGinsan/GIN_LifeHacks/issues). Timeline older than 1.4.2 and KKPE older than 2.18.1 are not supported.
 
 Timeline helper 1.1.1 is 1.1.0 without Char Setup, which crashed the game on some installations. It was compiled from the same source with Char Setup left out and was not run again in the game.
+
+## New in v1.2.1
+
+**Timeline helper 1.2.1** and **Advanced helper 1.1.1** (GIN Pad 1.1.0 unchanged). See [CHANGELOG](CHANGELOG.md).
+
+- **Works with HSPlugins r2.26** (Timeline 1.6.0, KKPE 2.22.0). With r2.26 the Timeline helper and the Advanced helper of v1.2.0 stayed off (`Supported Timeline builds: 1.4.2 / 1.5.6.0; detected 1.6.0.0` and `Inspected KKPE APIs: 2.18.1.0 and 2.21.5.0; found 2.22.0.0` in the BepInEx log), and GIN Pad could not key.
+- **No fixed version list any more:** the helpers check the Timeline / KKPE members they use instead of the version number, so an upstream update that only adds features no longer switches them off (see "Newer HSPlugins releases" above). Timeline 1.5.1 to 1.5.5 are now accepted as well.
+- **A ShalltyUtils change only switches off what works with it:** if a ShalltyUtils update renames what the Timeline helper adjusts (its middle-click insertion, its Performance Mode), the helper names it in the log and keeps working without that adjustment, instead of switching off entirely.
 
 ## New in v1.2.0
 
@@ -38,10 +48,10 @@ Timeline helper 1.1.1 is 1.1.0 without Char Setup, which crashed the game on som
 
 Get the ZIP files from **[GIN LifeHacks Releases](https://github.com/GoriGinsan/GIN_LifeHacks/releases/latest)**:
 
-- `GIN_LifeHacks_v1.2.0.zip`: all three plugins.
-- `GIN_Timeline_LifeHack_v1.2.0.zip`: Timeline helper only.
-- `GIN_Advance_Mode_LifeHack_v1.1.0.zip`: Advanced mode helper only (unchanged).
-- `GIN_Pad_LifeHack_v1.1.0.zip`: GIN Pad (`IK QOL`) only.
+- `GIN_LifeHacks_v1.2.1.zip`: all three plugins.
+- `GIN_Timeline_LifeHack_v1.2.1.zip`: Timeline helper only.
+- `GIN_Advance_Mode_LifeHack_v1.1.1.zip`: Advanced mode helper only.
+- `GIN_Pad_LifeHack_v1.1.0.zip`: GIN Pad (`IK QOL`) only (unchanged; its keys need the Timeline helper).
 
 Close Studio, extract your chosen ZIP, and copy its **BepInEx** folder into the game folder containing `CharaStudio.exe`. Allow merging of folders and replacement of these GIN files. Each ZIP contains only the runtime DLLs it installs:
 
@@ -142,6 +152,8 @@ Source is in `src/`; start with the [source guide](docs/SOURCE.md) for the lifec
 .\src\build.ps1 -GamePath 'your Koikatsu game folder'
 python .\src\package.py --output dist
 ```
+
+Before a release, or when a new HSPlugins version comes out, check it without the game: `.\src\tools\upstream\check_upstream.ps1 -GamePath 'your Koikatsu game folder' -Release r2.26` (or `-Zip` with the release's `KK_HSPlugins_*.zip`). It lists what the release removed or changed compared with the Timeline / KKPE / NodesConstraints installed in that game, and runs the helpers' own start-up checks against the new DLLs (`PASS` = the helper switches on).
 
 The Timeline helper is built twice: `src/Timeline/bin` holds the private edition with Char Setup, `src/Timeline/bin/public` the edition for distribution without it (`-Edition Private` / `Public` builds one of them). `package.py` packs the public edition; `--edition private` packs the other one into ZIPs marked `_private`.
 

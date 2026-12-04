@@ -30,14 +30,27 @@ namespace GinTimelineHack
                     continue;
                 }
 
+                // ShalltyUtils repeats Timeline's middle-click insertion with its own Ctrl test; give it the
+                // same answer as Timeline. Should a ShalltyUtils update rename it, only this alignment is
+                // skipped: ShalltyUtils then reads the physical keys, as it does without this helper.
                 Type hooks = assembly.GetType("ShalltyUtils.Hooks", false);
                 MethodInfo postfix = hooks == null ? null : hooks.GetMethod("OnKeyframeContainerMouseDownPostfix", StaticFlags);
                 if (postfix == null)
                 {
-                    throw new NotSupportedException("ShalltyUtils key insertion handler differs");
+                    OptionalIntegrationOff(assembly, "its key insertion handler (ShalltyUtils.Hooks.OnKeyframeContainerMouseDownPostfix) was not found",
+                        "the Add Key shortcut is not aligned with ShalltyUtils' own middle click");
+                    continue;
                 }
 
-                harmony.Patch(postfix, null, null, H("GridInputTranspiler"), null, null);
+                try
+                {
+                    harmony.Patch(postfix, null, null, H("GridInputTranspiler"), null, null);
+                }
+                catch (Exception e)
+                {
+                    OptionalIntegrationOff(assembly, "its key insertion handler could not be adjusted (" + Error(e) + ")",
+                        "the Add Key shortcut is not aligned with ShalltyUtils' own middle click");
+                }
             }
             // Observe actual IMGUI text controls without treating every keyboard-focused slider/button as text.
             foreach (MethodInfo method in typeof(GUI).GetMethods(StaticFlags))

@@ -92,10 +92,12 @@ namespace GinAdvanceHack
             poseType = ReflectionAccess.Type("HSPE.PoseController");
             bonesType = ReflectionAccess.Type("HSPE.AMModules.BonesEditor");
             blendsType = ReflectionAccess.Type("HSPE.AMModules.BlendShapesEditor");
-            Version nativeVersion = mainType == null ? null : mainType.Assembly.GetName().Version;
-            if (nativeVersion != new Version(2, 18, 1, 0) && nativeVersion != new Version(2, 21, 5, 0))
+            Version nativeVersion = KkpeContract.LoadedVersion;
+            List<string> problems = KkpeContract.Check();
+            if (problems.Count != 0)
             {
-                throw new NotSupportedException("Inspected KKPE APIs: 2.18.1.0 and 2.21.5.0; found " + (nativeVersion == null ? "none" : nativeVersion.ToString()) + ". Native KKPE UI is retained.");
+                throw new NotSupportedException("KKPE " + (nativeVersion == null ? "(none)" : nativeVersion.ToString()) + " differs in " + problems.Count +
+                    " place(s) the helper relies on: " + String.Join("; ", problems.ToArray()) + ". Native KKPE UI is retained; please report this together with your KKPE version.");
             }
 
             displayDirectory = Path.Combine(Paths.GameRootPath, "UserData/GIN/AdvancedDisplay");
@@ -139,21 +141,13 @@ namespace GinAdvanceHack
                     "BonesFinalizer");
                 Type module = ReflectionAccess.Type("HSPE.AMModules.AdvancedModeModule");
                 Patch(
-                    AccessTools.Method(
-                        module,
-                        "Vector3Editor",
-                        new Type[] { typeof(Vector3), typeof(Color), typeof(Color), typeof(Color), typeof(float), typeof(string), typeof(string), typeof(string), typeof(Action), typeof(bool) },
-                        null),
+                    KkpeContract.Vector3Editor(module),
                     "VectorPrefix",
                     null,
                     null,
                     null);
                 Patch(
-                    AccessTools.Method(
-                        module,
-                        "QuaternionEditor",
-                        new Type[] { typeof(Quaternion), typeof(Color), typeof(Color), typeof(Color), typeof(float), typeof(string), typeof(string), typeof(string), typeof(Action) },
-                        null),
+                    KkpeContract.QuaternionEditor(module),
                     "QuaternionPrefix",
                     null,
                     null,
